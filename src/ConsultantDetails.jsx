@@ -1,16 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { FaStar, FaBriefcase, FaArrowLeft, FaExclamationTriangle, FaEnvelope, FaPhone } from 'react-icons/fa';
 import './details.css';
-
-const fetchConsultant = async (id) => {
-  const response = await fetch(`/api/consultants/${id}`);
-  if (!response.ok) {
-    throw new Error('An error occurred while fetching consultant data.');
-  }
-  return response.json();
-};
+import { fetchConsultant } from './api';
 
 function ConsultantDetails() {
   const { id } = useParams();

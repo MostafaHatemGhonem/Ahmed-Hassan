@@ -2,14 +2,7 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { FaStar, FaBriefcase, FaExclamationTriangle } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-
-const fetchConsultants = async () => {
-  const response = await fetch('/api/consultants');
-  if (!response.ok) {
-    throw new Error('An error occurred while fetching consultants data. Please try again later.');
-  }
-  return response.json();
-};
+import { fetchConsultants } from './api';
 
 function ConsultantsList() {
   const { data: consultants, isLoading, isError, error, refetch } = useQuery({
